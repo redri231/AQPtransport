@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Formulario de registro de clientes de TransAQP: transporte de pasajeros y carga en Arequipa.">
+  <meta name="keywords" content="registro de clientes, formulario, TransAQP, Arequipa">
+  <meta name="author" content="TransAQP">
+  <title>Registro de clientes — TransAQP</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+  <div class="ticker-bar">
+    <marquee behavior="scroll" direction="left" scrollamount="6">
+      🚌 Servicio de pasajeros dentro de Arequipa &nbsp;·&nbsp;
+      🚛 Servicio de carga a zonas cercanas &nbsp;·&nbsp;
+      <strong>Tarifas referenciales, sujetas a cotización</strong> &nbsp;·&nbsp;
+    </marquee>
+  </div>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="index.html">
+        <img src="assets/logo.svg" alt="Logotipo de TransAQP">
+        <span class="city">Trans AQP</span>
+      </a>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="servicios.html">Servicios</a></li>
+          <li><a href="clientes.html" aria-current="page">Clientes</a></li>
+          <li><a href="seguimiento.html">Seguimiento</a></li>
+          <li><a href="reclamos.html">Reclamos</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+          <li><a href="login.html">Login</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <div class="container split">
+        <div>
+          <p class="tag">Registro</p>
+          <h1>Regístrate como<br>cliente de TransAQP</h1>
+          <p class="lede">
+            Completa el formulario con tus datos y el tipo de servicio que
+            necesitas. Nuestro equipo administrativo se pondrá en contacto
+            contigo para coordinar el traslado o envío.
+          </p>
+          <p class="hint">
+            Los campos marcados con <span class="req">*</span> son
+            obligatorios. Esta información solo se usa para fines
+            académicos del proyecto.
+          </p>
+        </div>
+
+        <form class="card-form" action="#" method="post">
+          <fieldset>
+            <legend>Datos personales</legend>
+
+            <div class="form-row">
+              <div class="form-field">
+                <label for="nombres">Nombres <span class="req">*</span></label>
+                <input type="text" id="nombres" name="nombres" placeholder="Ej. María Fernanda" required>
+              </div>
+              <div class="form-field">
+                <label for="apellidos">Apellidos <span class="req">*</span></label>
+                <input type="text" id="apellidos" name="apellidos" placeholder="Ej. Quispe Torres" required>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-field">
+                <label for="dni">DNI <span class="req">*</span></label>
+                <input type="text" id="dni" name="dni" pattern="[0-9]{8}" maxlength="8" placeholder="8 dígitos"
+                  required>
+              </div>
+              <div class="form-field">
+                <label for="telefono">Teléfono <span class="req">*</span></label>
+                <input type="tel" id="telefono" name="telefono" placeholder="9XX XXX XXX" required>
+              </div>
+            </div>
+
+            <div class="form-field full">
+              <label for="correo">Correo electrónico <span class="req">*</span></label>
+              <input type="email" id="correo" name="correo" placeholder="nombre@correo.com" required>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Detalle del servicio</legend>
+
+            <div class="form-field full">
+              <label for="tipoServicio">Tipo de servicio de interés <span class="req">*</span></label>
+              <select id="tipoServicio" name="tipoServicio" required>
+                <option value="">Selecciona una opción</option>
+                <option value="pasajeros-ciudad">Pasajeros — ciudad</option>
+                <option value="pasajeros-grupo">Pasajeros — grupo</option>
+                <option value="carga-liviana">Carga — liviana</option>
+                <option value="carga-pesada">Carga — pesada</option>
+              </select>
+            </div>
+
+            <div class="form-field full">
+              <label for="fecha">Fecha aproximada del servicio</label>
+              <input type="date" id="fecha" name="fecha">
+            </div>
+
+            <div class="form-field full">
+              <label>Medio de contacto preferido</label>
+              <div class="radio-group">
+                <label><input type="radio" name="contactoPreferido" value="llamada" checked> Llamada telefónica</label>
+                <label><input type="radio" name="contactoPreferido" value="correo"> Correo electrónico</label>
+                <label><input type="radio" name="contactoPreferido" value="whatsapp"> WhatsApp</label>
+              </div>
+            </div>
+
+            <div class="form-field full">
+              <label for="comentarios">Comentarios adicionales</label>
+              <textarea id="comentarios" name="comentarios"
+                placeholder="Origen, destino, cantidad de pasajeros o características de la carga..."></textarea>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Confirmación</legend>
+            <div class="checkbox-group">
+              <label><input type="checkbox" name="terminos" required> Acepto el uso de mis datos para coordinar el
+                servicio *</label>
+            </div>
+            <div class="checkbox-group" style="margin-top:.6rem;">
+              <label><input type="checkbox" name="promos"> Deseo recibir novedades y promociones</label>
+            </div>
+          </fieldset>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Enviar registro</button>
+            <button type="reset" class="btn btn-outline">Limpiar formulario</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="logo" href="index.html" style="color:#f2ede3;">
+          <img src="assets/logo.svg" alt="">
+          <span class="city" style="color:var(--color-accent);">Trans AQP</span>
+        </a>
+      </div>
+      <div>
+        <h4>Navegación</h4>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="servicios.html">Servicios</a></li>
+          <li><a href="nosotros.html">Nosotros</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Soporte</h4>
+        <ul>
+          <li><a href="reclamos.html">Libro de reclamaciones</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+          <li><a href="frames-demo.html">Demo de frames</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contacto directo</h4>
+        <ul>
+          <li>Arequipa, Perú</li>
+          <li><a href="mailto:contacto@transaqp.pe">contacto@transaqp.pe</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 TransAQP. </span>
+      <span>Arequipa, Perú</span>
+    </div>
+  </footer>
+
+</body>
+<script src="js/modo-oscuro-landing.js"></script>
+</html>

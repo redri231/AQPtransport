@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Contacta a TransAQP: formulario de contacto, ubicación en Arequipa y horario de atención.">
+  <meta name="keywords" content="contacto, TransAQP, Arequipa, horario de atención">
+  <meta name="author" content="TransAQP">
+  <title>Contacto — TransAQP</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+  <div class="ticker-bar">
+    <marquee behavior="scroll" direction="left" scrollamount="6">
+      🚌 Servicio de pasajeros dentro de Arequipa &nbsp;·&nbsp;
+      🚛 Servicio de carga a zonas cercanas &nbsp;·&nbsp;
+      <strong>Tarifas referenciales, sujetas a cotización</strong> &nbsp;·&nbsp;
+    </marquee>
+  </div>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="index.html">
+        <img src="assets/logo.svg" alt="Logotipo de TransAQP">
+        <span class="city">Trans AQP</span>
+      </a>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="servicios.html">Servicios</a></li>
+          <li><a href="clientes.html">Clientes</a></li>
+          <li><a href="seguimiento.html">Seguimiento</a></li>
+          <li><a href="reclamos.html">Reclamos</a></li>
+          <li><a href="contacto.html" aria-current="page">Contacto</a></li>
+          <li><a href="login.html">Login</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <div class="container split">
+        <div>
+          <p class="tag">Hablemos</p>
+          <h1>Escríbenos y<br>coordinamos</h1>
+          <p class="lede">
+            ¿Tienes una consulta general, quieres cotizar un servicio o
+            saber más sobre TransAQP? Completa el formulario y te
+            responderemos a la brevedad.
+          </p>
+
+          <table class="data-table">
+            <caption>Horario de atención</caption>
+            <thead>
+              <tr>
+                <th>Día</th>
+                <th>Horario</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Lunes a viernes</td>
+                <td>7:00 a.m. – 8:00 p.m.</td>
+              </tr>
+              <tr>
+                <td>Sábado</td>
+                <td>8:00 a.m. – 2:00 p.m.</td>
+              </tr>
+              <tr>
+                <td>Domingo</td>
+                <td>Cerrado</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <figure class="media-block">
+            <audio controls>
+              <source src="assets/worms-heellloo.mp3" type="audio/mpeg">
+              Tu navegador no soporta el elemento de audio.
+            </audio>
+            <figcaption>Hola!.</figcaption>
+          </figure>
+        </div>
+
+        <form class="card-form" action="#" method="post">
+          <fieldset>
+            <legend>Datos de contacto</legend>
+            <div class="form-row">
+              <div class="form-field">
+                <label for="cNombre">Nombre <span class="req">*</span></label>
+                <input type="text" id="cNombre" name="cNombre" required>
+              </div>
+              <div class="form-field">
+                <label for="cTelefono">Teléfono</label>
+                <input type="tel" id="cTelefono" name="cTelefono">
+              </div>
+            </div>
+            <div class="form-field full">
+              <label for="cCorreo">Correo electrónico <span class="req">*</span></label>
+              <input type="email" id="cCorreo" name="cCorreo" required>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Mensaje</legend>
+            <div class="form-field full">
+              <label for="cAsunto">Asunto <span class="req">*</span></label>
+              <select id="cAsunto" name="cAsunto" required>
+                <option value="">Selecciona una opción</option>
+                <option value="cotizacion">Cotización de servicio</option>
+                <option value="consulta">Consulta general</option>
+                <option value="sugerencia">Sugerencia</option>
+                <option value="otro">Otro</option>
+              </select>
+            </div>
+            <div class="form-field full">
+              <label for="cMensaje">Mensaje <span class="req">*</span></label>
+              <textarea id="cMensaje" name="cMensaje" required></textarea>
+            </div>
+            <div class="checkbox-group">
+              <label><input type="checkbox" name="cAutoriza" required> Autorizo el uso de mis datos para responder esta
+                consulta <span class="req">*</span></label>
+            </div>
+          </fieldset>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Enviar mensaje</button>
+            <button type="reset" class="btn btn-outline">Limpiar</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="alt-bg">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">Ubicación</p>
+          <h2>Arequipa, Perú</h2>
+        </div>
+        <figure class="media-block">
+          <iframe src="https://maps.google.com/maps?q=Arequipa%2C%20Per%C3%BA&t=&z=13&ie=UTF8&iwloc=&output=embed"
+            width="100%" height="380" loading="lazy" title="Mapa de ubicación de TransAQP en Arequipa, Perú">
+          </iframe>
+          <figcaption>Mapa referencial de la ciudad de Arequipa, zona de cobertura principal de TransAQP.</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="logo" href="index.html" style="color:#f2ede3;">
+          <img src="assets/logo.svg" alt="">
+          <span class="city" style="color:var(--color-accent);">Trans AQP</span>
+        </a>
+      </div>
+      <div>
+        <h4>Navegación</h4>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="servicios.html">Servicios</a></li>
+          <li><a href="clientes.html">Clientes</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Soporte</h4>
+        <ul>
+          <li><a href="reclamos.html">Libro de reclamaciones</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+          <li><a href="frames-demo.html">Demo de frames</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contacto directo</h4>
+        <ul>
+          <li>Arequipa, Perú</li>
+          <li><a href="mailto:contacto@transaqp.pe">contacto@transaqp.pe</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 TransAQP.</span>
+      <span>Arequipa, Perú</span>
+    </div>
+  </footer>
+
+</body>
+<script src="js/modo-oscuro-landing.js"></script>
+</html>

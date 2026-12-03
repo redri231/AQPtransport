@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gestión de servicios | Trans AQP</title>
+    <link rel="stylesheet" href="css/estilos-admin.css">
+</head>
+
+<body data-page="servicios">
+    <div class="top-strip">🚍 TRANSAQP — TRANSPORTE DE PASAJEROS Y CARGA EN AREQUIPA</div>
+    <div class="admin-layout">
+        <aside class="sidebar" id="sidebar"><a class="brand" href="panel.html"><span
+                    class="brand-icon">▰</span><span>Trans <b>AQP</b></span></a>
+            <p class="side-label">ADMINISTRACIÓN</p>
+            <nav class="side-nav">
+
+                <a href="panel.html">
+                    <span>▦</span> Resumen
+                </a>
+
+                <a href="conductores.html">
+                    <span>♙</span> Conductores
+                </a>
+
+                <a href="gestion-clientes.html">
+                    <span>♧</span> Clientes
+                </a>
+
+                <a href="vehiculos.html">
+                    <span>▰</span> Vehículos
+                </a>
+
+                <a href="gestion-servicios.html" class="active">
+                    <span>⇄</span> Gestión de servicios
+                </a>
+
+                <a href="gestion-envios.html">
+                    <span>📦</span> Envíos de pedidos
+                </a>
+
+                <a href="gestion-rutas.html">
+                    <span>🗺️</span> Rutas y viajes
+                </a>
+
+                <a href="gestion-pagos.html">
+                    <span>💳</span> Pagos y facturación
+                </a>
+
+            </nav>
+            <div class="sidebar-bottom"><span class="status-dot"></span> Sistema local activo<a href="login.html"
+                    class="logout-link" data-logout>Cerrar sesión ↗</a></div>
+        </aside>
+        <main class="main-area">
+            <header class="topbar"><button class="menu-toggle" data-menu-toggle aria-label="Abrir menú">☰</button>
+                <div class="topbar-label">Trans AQP <span>/ Servicios</span></div><span
+                    class="admin-chip">ADMINISTRADOR</span>
+            </header>
+            <section class="content">
+                <div class="page-heading">
+                    <div>
+                        <p class="eyebrow">OPERACIONES Y LOGÍSTICA</p>
+                        <h1>Gestión de servicios</h1>
+                        <p class="muted">Registra servicios de pasajeros y carga en un solo lugar.</p>
+                    </div><span class="count-pill"><b id="count-page">0</b> registros</span>
+                </div>
+                <section class="form-panel">
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">NUEVO REGISTRO</p>
+                            <h2>Detalles del servicio</h2>
+                        </div><span class="section-line"></span>
+                    </div>
+                    <form id="servicio-form" class="data-form" novalidate>
+                        <div class="field"><label for="cliente">Cliente *</label><input id="cliente" name="cliente"
+                                required maxlength="100" placeholder="Nombre del cliente"></div>
+                        <div class="field"><label for="tipo">Tipo de servicio *</label><select id="tipo" name="tipo"
+                                required>
+                                <option value="Transporte de pasajeros">Transporte de pasajeros</option>
+                                <option value="Transporte de carga">Transporte de carga</option>
+                            </select></div>
+                        <div class="field"><label for="origen">Origen *</label><input id="origen" name="origen" required
+                                maxlength="120" placeholder="Lugar de origen"></div>
+                        <div class="field"><label for="destino">Destino *</label><input id="destino" name="destino"
+                                required maxlength="120" placeholder="Lugar de destino"></div>
+                        <div class="field"><label for="fecha">Fecha *</label><input id="fecha" name="fecha" type="date"
+                                required></div>
+                        <div class="field"><label for="estado">Estado *</label><select id="estado" name="estado"
+                                required>
+                                <option value="Solicitado">Solicitado</option>
+                                <option value="Programado">Programado</option>
+                                <option value="En curso">En curso</option>
+                                <option value="Finalizado">Finalizado</option>
+                            </select></div>
+                        <div class="field field-wide"><label for="detalle">Detalle de carga u
+                                observaciones</label><textarea id="detalle" name="detalle" rows="3" maxlength="500"
+                                placeholder="Información adicional (opcional)"></textarea></div>
+                        <div class="form-actions"><button class="btn btn-primary" type="submit">Guardar servicio
+                                <span>＋</span></button><span id="form-message" class="message" role="status"
+                                aria-live="polite"></span></div>
+                    </form>
+                </section>
+                <section class="section-block">
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">REGISTRO OPERATIVO</p>
+                            <h2>Servicios registrados</h2>
+                        </div><span class="section-line"></span>
+                    </div>
+                    <div id="records-list" class="records-list"></div>
+                </section>
+            </section>
+            <footer class="site-footer">TransAQP · Operaciones de transporte en Arequipa, Perú</footer>
+        </main>
+    </div>
+</body>
+
+<script src="js/modo-oscuro.js"></script>
+
+</html>

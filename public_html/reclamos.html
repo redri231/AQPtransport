@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Libro de reclamaciones de TransAQP. Registra tu queja o reclamo sobre un servicio de transporte.">
+  <meta name="keywords" content="libro de reclamaciones, reclamos, quejas, TransAQP">
+  <meta name="author" content="TransAQP">
+  <title>Libro de reclamaciones — TransAQP</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+  <div class="ticker-bar">
+    <marquee behavior="scroll" direction="left" scrollamount="6">
+      🚌 Servicio de pasajeros dentro de Arequipa &nbsp;·&nbsp;
+      🚛 Servicio de carga a zonas cercanas &nbsp;·&nbsp;
+      <strong>Tarifas referenciales, sujetas a cotización</strong> &nbsp;·&nbsp;
+    </marquee>
+  </div>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="index.html">
+        <img src="assets/logo.svg" alt="Logotipo de TransAQP">
+        <span class="city">Trans AQP</span>
+      </a>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="servicios.html">Servicios</a></li>
+          <li><a href="clientes.html">Clientes</a></li>
+          <li><a href="seguimiento.html">Seguimiento</a></li>
+          <li><a href="reclamos.html" aria-current="page">Reclamos</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+          <li><a href="login.html">Login</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <div class="container split">
+        <div>
+          <p class="tag">Libro de reclamaciones</p>
+          <h1>Cuéntanos qué<br>salió mal</h1>
+          <p class="lede">
+            Este formulario permite registrar quejas o reclamos relacionados
+            con un servicio de transporte o carga brindado por TransAQP.
+            Revisamos cada caso y respondemos en un plazo referencial de
+            15 días hábiles.
+          </p>
+          <p class="hint">Los campos marcados con <span class="req">*</span> son obligatorios.</p>
+        </div>
+
+        <form class="card-form" action="#" method="post">
+          <fieldset>
+            <legend>Tipo de registro</legend>
+            <div class="radio-group">
+              <label><input type="radio" name="tipoRegistro" value="reclamo" checked> Reclamo</label>
+              <label><input type="radio" name="tipoRegistro" value="queja"> Queja</label>
+            </div>
+            <p class="hint">
+              <strong>Reclamo:</strong> disconformidad con el servicio.
+              <strong>Queja:</strong> malestar por la atención recibida.
+            </p>
+          </fieldset>
+
+          <fieldset>
+            <legend>Datos del consumidor</legend>
+            <div class="form-row">
+              <div class="form-field">
+                <label for="rNombres">Nombres <span class="req">*</span></label>
+                <input type="text" id="rNombres" name="rNombres" required>
+              </div>
+              <div class="form-field">
+                <label for="rApellidos">Apellidos <span class="req">*</span></label>
+                <input type="text" id="rApellidos" name="rApellidos" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-field">
+                <label for="rDni">DNI <span class="req">*</span></label>
+                <input type="text" id="rDni" name="rDni" pattern="[0-9]{8}" maxlength="8" required>
+              </div>
+              <div class="form-field">
+                <label for="rTelefono">Teléfono</label>
+                <input type="tel" id="rTelefono" name="rTelefono">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-field">
+                <label for="rCorreo">Correo electrónico <span class="req">*</span></label>
+                <input type="email" id="rCorreo" name="rCorreo" required>
+              </div>
+              <div class="form-field">
+                <label for="rDireccion">Dirección</label>
+                <input type="text" id="rDireccion" name="rDireccion" placeholder="Distrito, referencia">
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Detalle del servicio</legend>
+            <div class="form-row">
+              <div class="form-field">
+                <label for="rTipoServicio">Servicio relacionado <span class="req">*</span></label>
+                <select id="rTipoServicio" name="rTipoServicio" required>
+                  <option value="">Selecciona una opción</option>
+                  <option value="pasajeros">Transporte de pasajeros</option>
+                  <option value="carga">Transporte de carga</option>
+                  <option value="atencion">Atención al cliente</option>
+                  <option value="otro">Otro</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="rFechaServicio">Fecha del servicio</label>
+                <input type="date" id="rFechaServicio" name="rFechaServicio">
+              </div>
+            </div>
+            <div class="form-field full">
+              <label for="rMonto">Monto reclamado (si aplica)</label>
+              <input type="number" id="rMonto" name="rMonto" min="0" step="0.01" placeholder="S/ 0.00">
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Detalle del reclamo o queja</legend>
+            <div class="form-field full">
+              <label for="rDetalle">Descripción <span class="req">*</span></label>
+              <textarea id="rDetalle" name="rDetalle" placeholder="Describe lo sucedido con el mayor detalle posible..."
+                required></textarea>
+            </div>
+            <div class="form-field full">
+              <label for="rPedido">Pedido del consumidor</label>
+              <textarea id="rPedido" name="rPedido" placeholder="¿Qué solución esperas de TransAQP?"></textarea>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Conformidad</legend>
+            <div class="checkbox-group">
+              <label><input type="checkbox" name="rDeclaracion" required> Declaro que la información brindada es
+                verdadera *</label>
+            </div>
+          </fieldset>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Enviar reclamo</button>
+            <button type="reset" class="btn btn-outline">Limpiar formulario</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="logo" href="index.html" style="color:#f2ede3;">
+          <img src="assets/logo.svg" alt="">
+          <span class="city" style="color:var(--color-accent);">Trans AQP</span>
+        </a>
+      </div>
+      <div>
+        <h4>Navegación</h4>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="servicios.html">Servicios</a></li>
+          <li><a href="clientes.html">Clientes</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Soporte</h4>
+        <ul>
+          <li><a href="reclamos.html">Libro de reclamaciones</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+          <li><a href="frames-demo.html">Demo de frames</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contacto directo</h4>
+        <ul>
+          <li>Arequipa, Perú</li>
+          <li><a href="mailto:contacto@transaqp.pe">contacto@transaqp.pe</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 TransAQP.</span>
+      <span>Arequipa, Perú</span>
+    </div>
+  </footer>
+
+</body>
+<script src="js/modo-oscuro-landing.js"></script>
+</html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Acceso administrativo | Trans AQP</title>
+  <link rel="stylesheet" href="css/estilos-admin.css">
+</head>
+
+<body class="login-page">
+  <div class="top-strip">🚍 TRANSAQP — TRANSPORTE DE PASAJEROS Y CARGA EN AREQUIPA</div>
+  <main class="login-wrap">
+    <section class="login-brand">
+      <a class="brand brand-large" href="index.html"><span class="brand-icon">▰</span><span>Trans <b>AQP</b></span></a>
+      <p class="eyebrow">AREQUIPA · PERÚ</p>
+      <h1>Acceso<br>administrativo.</h1>
+      <p class="lead">Gestiona conductores, vehículos y servicios desde un solo lugar.</p>
+      <div class="login-rule"></div>
+      <p class="small-note">Sistema interno de operaciones TransAQP</p>
+    </section>
+
+    <section class="login-card">
+      <p class="eyebrow">ÁREA RESTRINGIDA</p>
+      <h2>Iniciar sesión</h2>
+      <p class="muted">Ingresa tus credenciales de administrador.</p>
+
+      <form action="panel.html" method="get" class="form-stack">
+
+        <label for="username">Usuario</label>
+        <input id="username" name="username" type="text" autocomplete="username" placeholder="Ingresa tu usuario">
+
+        <label for="password">Contraseña</label>
+        <input id="password" name="password" type="password" autocomplete="current-password"
+          placeholder="Ingresa tu contraseña">
+
+        <button class="btn btn-primary btn-full" type="submit">
+          Ingresar al panel <span aria-hidden="true">→</span>
+        </button>
+
+      </form>
+
+      <p class="login-foot">Acceso exclusivo para administradores.</p>
+    </section>
+
+  </main>
+  <footer class="site-footer login-footer">TRANSAQP · Transporte de pasajeros y carga en Arequipa</footer>
+</body>
+<script src="js/modo-oscuro.js"></script>
+
+</html>

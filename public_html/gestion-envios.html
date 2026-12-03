@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Envíos | Trans AQP</title>
+
+    <link rel="stylesheet" href="css/estilos-admin.css">
+
+    <style>
+        .search-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .search-input {
+            width: 320px;
+            max-width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .search-input:focus {
+            border-color: #d97706;
+        }
+
+        .btn-new {
+            padding: 11px 18px;
+            border: none;
+            border-radius: 5px;
+            background: #d97706;
+            color: white;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .btn-new:hover {
+            background: #b45309;
+        }
+
+        /* RESUMEN */
+
+        .shipping-summary {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .summary-card {
+            background: white;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            padding: 20px;
+        }
+
+        .summary-card p {
+            color: #777;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .summary-card h3 {
+            font-size: 25px;
+            color: #333;
+        }
+
+        /* TABLA */
+
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+            border-radius: 8px;
+        }
+
+        .clients-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1050px;
+            background: white;
+        }
+
+        .clients-table th {
+            background: #f5f5f5;
+            padding: 15px;
+            text-align: left;
+            font-size: 13px;
+            color: #555;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .clients-table td {
+            padding: 14px 15px;
+            border-bottom: 1px solid #eee;
+            font-size: 14px;
+        }
+
+        .clients-table tr:hover {
+            background: #fafafa;
+        }
+
+        .status-client {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .status-transit {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .status-pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .status-inactive {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 7px;
+        }
+
+        .btn-edit,
+        .btn-delete {
+            border: none;
+            padding: 7px 11px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .btn-edit {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .btn-delete {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 30px !important;
+            color: #888;
+        }
+
+        /* MODAL */
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .55);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-box {
+            width: 100%;
+            max-width: 650px;
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: modalShow .2s ease;
+        }
+
+        @keyframes modalShow {
+            from {
+                opacity: 0;
+                transform: translateY(-15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+        }
+
+        .modal-header h2 {
+            font-size: 21px;
+        }
+
+        .modal-close {
+            border: none;
+            background: transparent;
+            font-size: 27px;
+            cursor: pointer;
+            color: #777;
+        }
+
+        .modal-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .modal-form .field {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .modal-form .field input,
+        .modal-form .field select {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            outline: none;
+        }
+
+        .modal-form .field input:focus,
+        .modal-form .field select:focus {
+            border-color: #d97706;
+        }
+
+        .modal-actions {
+            grid-column: 1 / -1;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .btn-cancel {
+            background: #e5e7eb;
+            color: #333;
+            padding: 11px 18px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .modal-message {
+            grid-column: 1 / -1;
+            font-size: 13px;
+            color: #dc2626;
+        }
+
+        .price-box {
+            grid-column: 1 / -1;
+            background: #fff7ed;
+            padding: 15px;
+            border-radius: 7px;
+            border: 1px solid #fed7aa;
+        }
+
+        .price-box p {
+            color: #92400e;
+            font-size: 13px;
+        }
+
+        .price-box h2 {
+            color: #d97706;
+            margin-top: 5px;
+        }
+
+        @media(max-width: 700px) {
+            .shipping-summary {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 600px) {
+            .modal-form {
+                grid-template-columns: 1fr;
+            }
+
+            .search-container {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .search-input {
+                width: 100%;
+            }
+
+            .modal-actions {
+                grid-column: 1;
+            }
+        }
+    </style>
+</head>
+
+<body data-page="envios">
+
+    <div class="top-strip">
+        🚍 TRANSAQP — TRANSPORTE DE PASAJEROS Y CARGA EN AREQUIPA
+    </div>
+
+    <div class="admin-layout">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar" id="sidebar">
+
+            <a class="brand" href="panel.html">
+                <span class="brand-icon">▰</span>
+                <span>Trans <b>AQP</b></span>
+            </a>
+
+            <p class="side-label">ADMINISTRACIÓN</p>
+
+            <nav class="side-nav">
+
+                <a href="panel.html">
+                    <span>▦</span> Resumen
+                </a>
+
+                <a href="conductores.html">
+                    <span>♙</span> Conductores
+                </a>
+
+                <a href="gestion-clientes.html">
+                    <span>♧</span> Clientes
+                </a>
+
+                <a href="vehiculos.html">
+                    <span>▰</span> Vehículos
+                </a>
+
+                <a href="gestion-servicios.html">
+                    <span>⇄</span> Gestión de servicios
+                </a>
+
+                <a href="gestion-envios.html" class="active">
+                    <span>📦</span> Envíos de pedidos
+                </a>
+
+                <a href="gestion-rutas.html">
+                    <span>🗺️</span> Rutas y viajes
+                </a>
+
+                <a href="gestion-pagos.html">
+                    <span>💳</span> Pagos y facturación
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <span class="status-dot"></span>
+                Sistema local activo
+
+                <a href="login.html" class="logout-link" data-logout>
+                    Cerrar sesión ↗
+                </a>
+            </div>
+
+        </aside>
+
+        <!-- CONTENIDO -->
+
+        <main class="main-area">
+
+            <header class="topbar">
+
+                <button class="menu-toggle" data-menu-toggle aria-label="Abrir menú">
+                    ☰
+                </button>
+
+                <div class="topbar-label">
+                    Trans AQP <span>/ Envíos de pedidos</span>
+                </div>
+
+                <span class="admin-chip">ADMINISTRADOR</span>
+
+            </header>
+
+            <section class="content">
+
+                <!-- ENCABEZADO -->
+
+                <div class="page-heading">
+
+                    <div>
+                        <p class="eyebrow">GESTIÓN LOGÍSTICA</p>
+
+                        <h1>Gestión de envíos</h1>
+
+                        <p class="muted">
+                            Registra, administra y consulta los pedidos
+                            enviados por Trans AQP.
+                        </p>
+                    </div>
+
+                    <span class="count-pill">
+                        <b id="count-page">0</b> pedidos
+                    </span>
+
+                </div>
+
+                <!-- RESUMEN -->
+
+                <div class="shipping-summary">
+
+                    <div class="summary-card">
+                        <p>Total de pedidos</p>
+                        <h3 id="total-orders">0</h3>
+                    </div>
+
+                    <div class="summary-card">
+                        <p>Pedidos pendientes</p>
+                        <h3 id="pending-orders">0</h3>
+                    </div>
+
+                    <div class="summary-card">
+                        <p>Ingresos estimados</p>
+                        <h3 id="total-income">S/ 0.00</h3>
+                    </div>
+
+                </div>
+
+                <!-- DIRECTORIO -->
+
+                <section class="section-block">
+
+                    <div class="section-heading">
+
+                        <div>
+                            <p class="eyebrow">INVENTARIO LOGÍSTICO</p>
+                            <h2>Pedidos registrados</h2>
+                        </div>
+
+                        <span class="section-line"></span>
+
+                    </div>
+
+                    <div class="search-container">
+
+                        <input type="search" id="search-order" class="search-input"
+                            placeholder="Buscar por código o destinatario...">
+
+                        <button class="btn-new" id="btn-new-order">
+                            ＋ Nuevo envío
+                        </button>
+
+                    </div>
+
+                    <!-- TABLA -->
+
+                    <div class="table-container">
+
+                        <table class="clients-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Código</th>
+                                    <th>Remitente</th>
+                                    <th>Destinatario</th>
+                                    <th>Destino</th>
+                                    <th>Peso</th>
+                                    <th>Precio</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="records-list">
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+            </section>
+
+            <footer class="site-footer">
+                TransAQP · Operaciones de transporte en Arequipa, Perú
+            </footer>
+
+        </main>
+
+    </div>
+
+    <!-- MODAL DE ENVÍOS -->
+
+    <div class="modal-overlay" id="modal-order">
+
+        <div class="modal-box">
+
+            <div class="modal-header">
+
+                <div>
+                    <p class="eyebrow">INFORMACIÓN DEL PEDIDO</p>
+                    <h2 id="modal-title">Nuevo envío</h2>
+                </div>
+
+                <button class="modal-close" id="btn-close-modal">
+                    &times;
+                </button>
+
+            </div>
+
+            <form id="order-form" class="modal-form" novalidate>
+
+                <input type="hidden" id="order-id">
+
+                <div class="field">
+                    <label for="remitente">Nombre del remitente *</label>
+                    <input type="text" id="remitente" placeholder="Ej. Juan Pérez" required>
+                </div>
+
+                <div class="field">
+                    <label for="destinatario">Destinatario *</label>
+                    <input type="text" id="destinatario" placeholder="Ej. María López" required>
+                </div>
+
+                <div class="field">
+                    <label for="origen">Ciudad de origen *</label>
+                    <select id="origen" required>
+                        <option value="Arequipa">Arequipa</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="destino">Ciudad de destino *</label>
+                    <select id="destino" required>
+                        <option value="">Seleccionar destino</option>
+                        <option value="Lima">Lima</option>
+                        <option value="Cusco">Cusco</option>
+                        <option value="Puno">Puno</option>
+                        <option value="Tacna">Tacna</option>
+                        <option value="Moquegua">Moquegua</option>
+                        <option value="Juliaca">Juliaca</option>
+                        <option value="Ilo">Ilo</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="peso">Peso del paquete (kg) *</label>
+                    <input type="number" id="peso" min="0.1" step="0.1" placeholder="Ej. 5.5" required>
+                </div>
+
+                <div class="field">
+                    <label for="estado">Estado del pedido *</label>
+                    <select id="estado" required>
+                        <option value="Pendiente">Pendiente</option>
+                        <option value="En tránsito">En tránsito</option>
+                        <option value="Entregado">Entregado</option>
+                    </select>
+                </div>
+
+                <div class="price-box">
+                    <p>PRECIO CALCULADO DEL ENVÍO</p>
+                    <h2 id="calculated-price">S/ 0.00</h2>
+                    <small id="price-detail">
+                        Selecciona un destino e ingresa el peso.
+                    </small>
+                </div>
+
+                <div class="modal-actions">
+
+                    <button type="button" class="btn-cancel" id="btn-cancel">
+                        Cancelar
+                    </button>
+
+                    <button type="submit" class="btn btn-primary" id="btn-save">
+                        Guardar pedido ＋
+                    </button>
+
+                </div>
+
+                <span id="form-message" class="modal-message" role="status" aria-live="polite">
+                </span>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <script src="js/gestion-envios.js"></script>
+    <script src="js/modo-oscuro.js"></script>
+</body>
+
+</html>

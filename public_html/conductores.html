@@ -1,0 +1,697 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Conductores | Trans AQP</title>
+
+    <link rel="stylesheet" href="css/estilos-admin.css">
+
+    <style>
+        .search-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .search-input {
+            width: 320px;
+            max-width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .search-input:focus {
+            border-color: #d97706;
+        }
+
+        .btn-new {
+            padding: 11px 18px;
+            border: none;
+            border-radius: 5px;
+            background: #d97706;
+            color: white;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .btn-new:hover {
+            background: #b45309;
+        }
+
+        /* RESUMEN */
+
+        .shipping-summary {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .summary-card {
+            background: white;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            padding: 20px;
+        }
+
+        .summary-card p {
+            color: #777;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .summary-card h3 {
+            font-size: 25px;
+            color: #333;
+        }
+
+        /* TABLA */
+
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+            border-radius: 8px;
+        }
+
+        .clients-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1120px;
+            background: white;
+        }
+
+        .clients-table th {
+            background: #f5f5f5;
+            padding: 15px;
+            text-align: left;
+            font-size: 13px;
+            color: #555;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .clients-table td {
+            padding: 14px 15px;
+            border-bottom: 1px solid #eee;
+            font-size: 14px;
+        }
+
+        .clients-table tr:hover {
+            background: #fafafa;
+        }
+
+        .status-client {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .status-transit {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .status-pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .status-inactive {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .license-pill {
+            display: inline-block;
+            background: #fff7ed;
+            border: 1px solid #fed7aa;
+            color: #9a3412;
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 7px;
+            flex-wrap: wrap;
+        }
+
+        .btn-history,
+        .btn-edit,
+        .btn-delete {
+            border: none;
+            padding: 7px 11px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .btn-history {
+            background: #dbeafe;
+            color: #1d4ed8;
+            font-weight: 600;
+        }
+
+        .btn-history:hover {
+            background: #bfdbfe;
+        }
+
+        .btn-edit {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .btn-delete {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 30px !important;
+            color: #888;
+        }
+
+        /* MODAL */
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .55);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-box {
+            width: 100%;
+            max-width: 680px;
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: modalShow .2s ease;
+        }
+
+        @keyframes modalShow {
+            from {
+                opacity: 0;
+                transform: translateY(-15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+        }
+
+        .modal-header h2 {
+            font-size: 21px;
+        }
+
+        .modal-close {
+            border: none;
+            background: transparent;
+            font-size: 27px;
+            cursor: pointer;
+            color: #777;
+        }
+
+        .modal-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .modal-form .field {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .modal-form .field.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .modal-form .field input,
+        .modal-form .field select {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            outline: none;
+        }
+
+        .modal-form .field input:focus,
+        .modal-form .field select:focus {
+            border-color: #d97706;
+        }
+
+        .modal-actions {
+            grid-column: 1 / -1;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .btn-cancel {
+            background: #e5e7eb;
+            color: #333;
+            padding: 11px 18px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .modal-message {
+            grid-column: 1 / -1;
+            font-size: 13px;
+            color: #dc2626;
+        }
+
+        /* HISTORIAL DE VIAJES Y ENTREGAS */
+
+        .driver-profile-card {
+            background: #fff7ed;
+            border: 1px solid #fed7aa;
+            border-radius: 8px;
+            padding: 14px 16px;
+            margin-bottom: 16px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .history-item {
+            border: 1px solid #eee;
+            border-radius: 8px;
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            background: #fafafa;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .history-item strong {
+            display: block;
+            font-size: 14px;
+            color: #111827;
+        }
+
+        .history-item small {
+            color: #6b7280;
+            font-size: 12px;
+        }
+
+        @media(max-width: 700px) {
+            .shipping-summary {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 600px) {
+            .modal-form {
+                grid-template-columns: 1fr;
+            }
+
+            .search-container {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .search-input {
+                width: 100%;
+            }
+
+            .modal-actions {
+                grid-column: 1;
+            }
+        }
+    </style>
+</head>
+
+<body data-page="conductores">
+
+    <div class="top-strip">
+        🚍 TRANSAQP — TRANSPORTE DE PASAJEROS Y CARGA EN AREQUIPA
+    </div>
+
+    <div class="admin-layout">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar" id="sidebar">
+
+            <a class="brand" href="panel.html">
+                <span class="brand-icon">▰</span>
+                <span>Trans <b>AQP</b></span>
+            </a>
+
+            <p class="side-label">ADMINISTRACIÓN</p>
+
+            <nav class="side-nav">
+
+                <a href="panel.html">
+                    <span>▦</span> Resumen
+                </a>
+
+                <a href="conductores.html" class="active">
+                    <span>♙</span> Conductores
+                </a>
+
+                <a href="gestion-clientes.html">
+                    <span>♧</span> Clientes
+                </a>
+
+                <a href="vehiculos.html">
+                    <span>▰</span> Vehículos
+                </a>
+
+                <a href="gestion-servicios.html">
+                    <span>⇄</span> Gestión de servicios
+                </a>
+
+                <a href="gestion-envios.html">
+                    <span>📦</span> Envíos de pedidos
+                </a>
+
+                <a href="gestion-rutas.html">
+                    <span>🗺️</span> Rutas y viajes
+                </a>
+
+                <a href="gestion-pagos.html">
+                    <span>💳</span> Pagos y facturación
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+                <span class="status-dot"></span>
+                Sistema local activo
+
+                <a href="login.html" class="logout-link" data-logout>
+                    Cerrar sesión ↗
+                </a>
+            </div>
+
+        </aside>
+
+        <!-- CONTENIDO -->
+
+        <main class="main-area">
+
+            <header class="topbar">
+
+                <button class="menu-toggle" data-menu-toggle aria-label="Abrir menú">
+                    ☰
+                </button>
+
+                <div class="topbar-label">
+                    Trans AQP <span>/ Conductores</span>
+                </div>
+
+                <span class="admin-chip">ADMINISTRADOR</span>
+
+            </header>
+
+            <section class="content">
+
+                <!-- ENCABEZADO -->
+
+                <div class="page-heading">
+
+                    <div>
+                        <p class="eyebrow">RECURSOS HUMANOS Y OPERACIONES</p>
+
+                        <h1>Gestión de conductores</h1>
+
+                        <p class="muted">
+                            Registra conductores, verifica licencias y documentos, asigna vehículos y revisa su
+                            historial.
+                        </p>
+                    </div>
+
+                    <span class="count-pill">
+                        <b id="count-page">0</b> conductores
+                    </span>
+
+                </div>
+
+                <!-- RESUMEN -->
+
+                <div class="shipping-summary">
+
+                    <div class="summary-card">
+                        <p>Total de conductores</p>
+                        <h3 id="total-drivers">0</h3>
+                    </div>
+
+                    <div class="summary-card">
+                        <p>Disponibles para salida</p>
+                        <h3 id="available-drivers">0</h3>
+                    </div>
+
+                    <div class="summary-card">
+                        <p>En ruta / En viaje</p>
+                        <h3 id="on-trip-drivers">0</h3>
+                    </div>
+
+                </div>
+
+                <!-- DIRECTORIO -->
+
+                <section class="section-block">
+
+                    <div class="section-heading">
+
+                        <div>
+                            <p class="eyebrow">PLANTILLA OPERATIVA</p>
+                            <h2>Conductores registrados</h2>
+                        </div>
+
+                        <span class="section-line"></span>
+
+                    </div>
+
+                    <div class="search-container">
+
+                        <input type="search" id="search-driver" class="search-input"
+                            placeholder="Buscar por nombre, DNI, licencia o vehículo...">
+
+                        <button class="btn-new" id="btn-new-driver">
+                            ＋ Nuevo conductor
+                        </button>
+
+                    </div>
+
+                    <!-- TABLA -->
+
+                    <div class="table-container">
+
+                        <table class="clients-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Código</th>
+                                    <th>Conductor y DNI</th>
+                                    <th>Teléfono / Contacto</th>
+                                    <th>Licencia y Vigencia</th>
+                                    <th>Vehículo asignado</th>
+                                    <th>Disponibilidad</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="records-list">
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+            </section>
+
+            <footer class="site-footer">
+                TransAQP · Operaciones de transporte en Arequipa, Perú
+            </footer>
+
+        </main>
+
+    </div>
+
+    <!-- MODAL DE REGISTRO / EDICIÓN DE CONDUCTOR -->
+
+    <div class="modal-overlay" id="modal-driver">
+
+        <div class="modal-box">
+
+            <div class="modal-header">
+
+                <div>
+                    <p class="eyebrow">FICHA DE CONDUCTOR</p>
+                    <h2 id="modal-title">Nuevo conductor</h2>
+                </div>
+
+                <button class="modal-close" id="btn-close-modal">
+                    &times;
+                </button>
+
+            </div>
+
+            <form id="driver-form" class="modal-form" novalidate>
+
+                <input type="hidden" id="driver-id">
+
+                <div class="field">
+                    <label for="nombre">Nombres y apellidos *</label>
+                    <input type="text" id="nombre" placeholder="Ej. Carlos Mendoza Salas" required>
+                </div>
+
+                <div class="field">
+                    <label for="dni">DNI / Documento *</label>
+                    <input type="text" id="dni" maxlength="12" placeholder="Ej. 44129870" required>
+                </div>
+
+                <div class="field">
+                    <label for="telefono">Teléfono de contacto *</label>
+                    <input type="tel" id="telefono" placeholder="Ej. 958 412 309" required>
+                </div>
+
+                <div class="field">
+                    <label for="licencia-num">N° de licencia MTC *</label>
+                    <input type="text" id="licencia-num" placeholder="Ej. Q44129870" required>
+                </div>
+
+                <div class="field">
+                    <label for="categoria-licencia">Categoría de licencia *</label>
+                    <select id="categoria-licencia" required>
+                        <option value="A-IIIc">A-IIIc (Ómnibus / Pasajeros)</option>
+                        <option value="A-IIIb">A-IIIb (Carga pesada)</option>
+                        <option value="A-IIb">A-IIb (Minivans / Couster)</option>
+                        <option value="A-IIa">A-IIa (Transporte ligero)</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="vencimiento-licencia">Vigencia de licencia *</label>
+                    <input type="date" id="vencimiento-licencia" required>
+                </div>
+
+                <div class="field">
+                    <label for="vehiculo-asignado">Vehículo asignado</label>
+                    <select id="vehiculo-asignado">
+                        <option value="Sin asignar">Sin asignar</option>
+                        <option value="V1A-901 · Bus Interprovincial">V1A-901 · Bus Interprovincial</option>
+                        <option value="V2B-452 · Bus Panorámico">V2B-452 · Bus Panorámico</option>
+                        <option value="V3C-788 · Camión Furgón 10T">V3C-788 · Camión Furgón 10T</option>
+                        <option value="V4D-119 · Sprinter Ejecutiva">V4D-119 · Sprinter Ejecutiva</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="disponibilidad">Disponibilidad *</label>
+                    <select id="disponibilidad" required>
+                        <option value="Disponible">Disponible</option>
+                        <option value="En ruta">En ruta</option>
+                        <option value="Descanso">Descanso</option>
+                        <option value="No disponible">No disponible</option>
+                    </select>
+                </div>
+
+                <div class="field full-width">
+                    <label for="direccion">Domicilio / Referencia en Arequipa</label>
+                    <input type="text" id="direccion" placeholder="Ej. Av. Jesús 420, Mariano Melgar, Arequipa">
+                </div>
+
+                <div class="modal-actions">
+
+                    <button type="button" class="btn-cancel" id="btn-cancel">
+                        Cancelar
+                    </button>
+
+                    <button type="submit" class="btn btn-primary" id="btn-save">
+                        Guardar conductor ＋
+                    </button>
+
+                </div>
+
+                <span id="form-message" class="modal-message" role="status" aria-live="polite">
+                </span>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- MODAL HISTORIAL DE VIAJES Y ENTREGAS -->
+
+    <div class="modal-overlay" id="modal-history">
+
+        <div class="modal-box">
+
+            <div class="modal-header">
+
+                <div>
+                    <p class="eyebrow">REGISTRO OPERATIVO</p>
+                    <h2 id="history-modal-title">Historial de viajes y entregas</h2>
+                </div>
+
+                <button class="modal-close" id="btn-close-history">
+                    &times;
+                </button>
+
+            </div>
+
+            <div class="driver-profile-card" id="history-driver-info"></div>
+
+            <div id="history-list"></div>
+
+            <div class="modal-actions">
+                <button type="button" class="btn-new" id="btn-close-history-ok">
+                    Cerrar historial
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="js/conductores.js"></script>
+    <script src="js/modo-oscuro.js"></script>
+</body>
+
+</html>

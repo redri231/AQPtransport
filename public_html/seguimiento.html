@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Seguimiento de envíos de TransAQP en Arequipa. Consulta el estado actual, origen, destino, fecha estimada y línea de tiempo de tu paquete.">
+    <meta name="keywords" content="TransAQP, seguimiento de envíos, rastreo Arequipa, carga y encomiendas">
+    <meta name="author" content="TransAQP">
+    <title>Seguimiento de envíos — TransAQP</title>
+    <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="css/styles.css">
+
+    <style>
+        .tracking-section {
+            padding: 3.5rem 0 4.5rem;
+        }
+
+        .tracking-box {
+            background: #fff;
+            border: 1px solid rgba(0, 0, 0, .12);
+            border-radius: 10px;
+            padding: 1.75rem;
+            margin-bottom: 2rem;
+        }
+
+        .tracking-form {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin-top: 0.75rem;
+        }
+
+        .tracking-input {
+            flex: 1 1 260px;
+            padding: 0.8rem 1rem;
+            border: 1px solid rgba(0, 0, 0, .2);
+            border-radius: 6px;
+            font-size: 1rem;
+            text-transform: uppercase;
+        }
+
+        .quick-codes {
+            margin-top: 0.85rem;
+            font-size: 0.9rem;
+            color: #555;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .code-chip {
+            border: 1px solid rgba(0, 0, 0, .18);
+            background: #f7f4ee;
+            padding: 0.25rem 0.65rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            cursor: pointer;
+        }
+
+        .code-chip:hover {
+            border-color: var(--color-route, #b84e2d);
+        }
+
+        .tracking-result {
+            display: none;
+            background: #fff;
+            border: 1px solid rgba(0, 0, 0, .12);
+            border-radius: 10px;
+            padding: 1.75rem;
+        }
+
+        .tracking-result.active {
+            display: block;
+        }
+
+        .tracking-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            padding-bottom: 1.25rem;
+            border-bottom: 1px solid rgba(0, 0, 0, .1);
+            margin-bottom: 1.5rem;
+        }
+
+        .status-badge {
+            padding: 0.4rem 0.9rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .status-badge.en-transito {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .status-badge.entregado {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .tracking-meta-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .meta-card {
+            background: #faf8f4;
+            border: 1px solid rgba(0, 0, 0, .09);
+            border-radius: 8px;
+            padding: 1rem;
+        }
+
+        .meta-card small {
+            display: block;
+            font-size: 0.8rem;
+            color: #666;
+            margin-bottom: 0.3rem;
+        }
+
+        .meta-card strong {
+            font-size: 1rem;
+        }
+
+        .timeline {
+            list-style: none;
+            margin: 0;
+            padding: 0 0 0 1.4rem;
+            border-left: 2px solid var(--color-route, #b84e2d);
+            display: grid;
+            gap: 1.25rem;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 1rem;
+        }
+
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: -1.82rem;
+            top: 0.35rem;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--color-route, #b84e2d);
+        }
+
+        .timeline-item.pending::before {
+            background: #cbd5e1;
+        }
+
+        .timeline-date {
+            font-size: 0.85rem;
+            color: #666;
+            display: block;
+        }
+
+        .tracking-alert {
+            margin-top: 0.85rem;
+            color: #b91c1c;
+            font-size: 0.92rem;
+            min-height: 1.2rem;
+        }
+
+        @media (max-width: 768px) {
+            .tracking-meta-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="ticker-bar">
+        <marquee behavior="scroll" direction="left" scrollamount="6">
+            🛣️ TransAQP — Transporte de pasajeros y carga en Arequipa &nbsp;·&nbsp;
+            <strong>Rastrea tu envío en tiempo real con tu código</strong> &nbsp;·&nbsp;
+            Atención Lunes a Sábado, 7:00 a 20:00 &nbsp;·&nbsp;
+            Cobertura en Arequipa y zonas cercanas &nbsp;·&nbsp;
+        </marquee>
+    </div>
+
+    <header class="site-header">
+        <div class="container">
+            <a class="logo" href="index.html">
+                <img src="assets/logo.svg" alt="Logotipo de TransAQP">
+                <span class="city">Trans AQP</span>
+            </a>
+            <nav class="main-nav" aria-label="Navegación principal">
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="nosotros.html">Nosotros</a></li>
+                    <li><a href="servicios.html">Servicios</a></li>
+                    <li><a href="clientes.html">Clientes</a></li>
+                    <li><a href="seguimiento.html" aria-current="page">Seguimiento</a></li>
+                    <li><a href="reclamos.html">Reclamos</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                    <li><a href="login.html">Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="alt-bg" style="padding: 2.5rem 0;">
+            <div class="container">
+                <p class="eyebrow">TransAQP · Rastreo de paquetes</p>
+                <h1>Seguimiento de envíos</h1>
+                <p class="lede">
+                    Ingresa el código de tu guía o encomienda para consultar su estado actual,
+                    origen y destino, fecha estimada de entrega y recorrido.
+                </p>
+            </div>
+        </section>
+
+        <section class="tracking-section">
+            <div class="container">
+
+                <div class="tracking-box">
+                    <label for="tracking-code-input"><strong>Código de seguimiento</strong></label>
+                    <form id="tracking-form" class="tracking-form" novalidate>
+                        <input type="text" id="tracking-code-input" class="tracking-input" placeholder="Ej. AQP-1001"
+                            autocomplete="off" required>
+                        <button type="submit" class="btn btn-primary">Buscar envío</button>
+                    </form>
+
+                    <div id="tracking-error" class="tracking-alert" role="status" aria-live="polite"></div>
+
+                    <div class="quick-codes">
+                        <span>Códigos de prueba:</span>
+                        <button type="button" class="code-chip" data-sample="AQP-1001">AQP-1001</button>
+                        <button type="button" class="code-chip" data-sample="AQP-1002">AQP-1002</button>
+                        <button type="button" class="code-chip" data-sample="AQP-1003">AQP-1003</button>
+                    </div>
+                </div>
+
+                <article id="tracking-result" class="tracking-result" aria-live="polite">
+                    <div class="tracking-header">
+                        <div>
+                            <p class="eyebrow" style="margin-bottom: .25rem;">Código: <span id="res-codigo">-</span></p>
+                            <h2 id="res-destinatario" style="margin: 0;">Destinatario</h2>
+                        </div>
+                        <span id="res-estado" class="status-badge">Pendiente</span>
+                    </div>
+
+                    <div class="tracking-meta-grid">
+                        <div class="meta-card">
+                            <small>Origen y destino</small>
+                            <strong id="res-ruta">-</strong>
+                        </div>
+                        <div class="meta-card">
+                            <small>Fecha estimada de entrega</small>
+                            <strong id="res-fecha-estimada">-</strong>
+                        </div>
+                        <div class="meta-card">
+                            <small>Detalle del envío</small>
+                            <strong id="res-detalle">-</strong>
+                        </div>
+                    </div>
+
+                    <h3 style="margin-top: 0; margin-bottom: 1rem;">Línea de tiempo del envío</h3>
+                    <ul id="res-timeline" class="timeline"></ul>
+                </article>
+
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div>
+                <a class="logo" href="index.html" style="color:#f2ede3;">
+                    <img src="assets/logo.svg" alt="">
+                    <span class="city" style="color:var(--color-accent);">Trans AQP</span>
+                </a>
+                <p class="small-print" style="color:#a79f8e;margin-top:.8rem;">
+                    Empresa de transporte de pasajeros y carga.
+                </p>
+            </div>
+            <div>
+                <h4>Navegación</h4>
+                <ul>
+                    <li><a href="nosotros.html">Nosotros</a></li>
+                    <li><a href="servicios.html">Servicios</a></li>
+                    <li><a href="clientes.html">Clientes</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Soporte</h4>
+                <ul>
+                    <li><a href="reclamos.html">Libro de reclamaciones</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                    <li><a href="frames-demo.html">Demo de frames</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Contacto directo</h4>
+                <ul>
+                    <li>Arequipa, Perú</li>
+                    <li><a href="mailto:contacto@transaqp.pe">contacto@transaqp.pe</a></li>
+                    <li><a href="tel:+51900000000">+51 900 000 000</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <span>© 2026 TransAQP. — Taller de Programación Web.</span>
+            <span>Arequipa, Perú</span>
+        </div>
+    </footer>
+
+    <script src="js/seguimiento.js"></script>
+</body>
+<script src="js/modo-oscuro-landing.js"></script>
+
+</html>

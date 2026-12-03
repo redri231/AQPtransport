@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Clientes | Trans AQP</title>
+
+    <link rel="stylesheet" href="css/estilos-admin.css">
+
+    <style>
+        /* BUSCADOR */
+        .search-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .search-input {
+            width: 320px;
+            max-width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .search-input:focus {
+            border-color: #d97706;
+        }
+
+        /* TABLA */
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+            border-radius: 8px;
+        }
+
+        .clients-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+            background: white;
+        }
+
+        .clients-table th {
+            background: #f5f5f5;
+            padding: 15px;
+            text-align: left;
+            font-size: 13px;
+            color: #555;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .clients-table td {
+            padding: 14px 15px;
+            border-bottom: 1px solid #eee;
+            font-size: 14px;
+        }
+
+        .clients-table tr:hover {
+            background: #fafafa;
+        }
+
+        .status-client {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .status-inactive {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 7px;
+        }
+
+        .btn-edit,
+        .btn-delete {
+            border: none;
+            padding: 7px 11px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .btn-edit {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .btn-delete {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 30px !important;
+            color: #888;
+        }
+
+        /* BOTÓN NUEVO */
+        .btn-new {
+            padding: 11px 18px;
+            border: none;
+            border-radius: 5px;
+            background: #d97706;
+            color: white;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .btn-new:hover {
+            background: #b45309;
+        }
+
+        /* MODAL */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .55);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-box {
+            width: 100%;
+            max-width: 600px;
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: modalShow .2s ease;
+        }
+
+        @keyframes modalShow {
+            from {
+                opacity: 0;
+                transform: translateY(-15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+        }
+
+        .modal-header h2 {
+            font-size: 21px;
+        }
+
+        .modal-close {
+            border: none;
+            background: transparent;
+            font-size: 27px;
+            cursor: pointer;
+            color: #777;
+        }
+
+        .modal-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .modal-form .field {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .modal-form .field input,
+        .modal-form .field select {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            outline: none;
+        }
+
+        .modal-form .field input:focus,
+        .modal-form .field select:focus {
+            border-color: #d97706;
+        }
+
+        .modal-actions {
+            grid-column: 1 / -1;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .btn-cancel {
+            background: #e5e7eb;
+            color: #333;
+            padding: 11px 18px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .modal-message {
+            grid-column: 1 / -1;
+            font-size: 13px;
+            color: #dc2626;
+        }
+
+        @media(max-width: 600px) {
+            .modal-form {
+                grid-template-columns: 1fr;
+            }
+
+            .search-container {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .search-input {
+                width: 100%;
+            }
+
+            .modal-actions {
+                grid-column: 1;
+            }
+        }
+    </style>
+</head>
+
+<body data-page="clientes">
+
+    <div class="top-strip">
+        🚍 TRANSAQP — TRANSPORTE DE PASAJEROS Y CARGA EN AREQUIPA
+    </div>
+
+    <div class="admin-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+
+            <a class="brand" href="panel.html">
+                <span class="brand-icon">▰</span>
+                <span>Trans <b>AQP</b></span>
+            </a>
+
+            <p class="side-label">ADMINISTRACIÓN</p>
+
+            <nav class="side-nav">
+
+                <a href="panel.html">
+                    <span>▦</span> Resumen
+                </a>
+
+                <a href="conductores.html">
+                    <span>♙</span> Conductores
+                </a>
+
+                <a href="gestion-clientes.html" class="active">
+                    <span>♧</span> Clientes
+                </a>
+
+                <a href="vehiculos.html">
+                    <span>▰</span> Vehículos
+                </a>
+
+                <a href="gestion-servicios.html">
+                    <span>⇄</span> Gestión de servicios
+                </a>
+
+                <a href="gestion-envios.html">
+                    <span>📦</span> Envíos de pedidos
+                </a>
+
+                <a href="gestion-rutas.html">
+                    <span>🗺️</span> Rutas y viajes
+                </a>
+
+                <a href="gestion-pagos.html">
+                    <span>💳</span> Pagos y facturación
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <span class="status-dot"></span>
+                Sistema local activo
+
+                <a href="login.html" class="logout-link" data-logout>
+                    Cerrar sesión ↗
+                </a>
+            </div>
+
+        </aside>
+
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <main class="main-area">
+
+            <header class="topbar">
+
+                <button class="menu-toggle" data-menu-toggle aria-label="Abrir menú">
+                    ☰
+                </button>
+
+                <div class="topbar-label">
+                    Trans AQP <span>/ Clientes</span>
+                </div>
+
+                <span class="admin-chip">ADMINISTRADOR</span>
+
+            </header>
+
+
+            <section class="content">
+
+                <!-- ENCABEZADO -->
+                <div class="page-heading">
+
+                    <div>
+                        <p class="eyebrow">GESTIÓN COMERCIAL</p>
+
+                        <h1>Gestión de clientes</h1>
+
+                        <p class="muted">
+                            Registra y consulta la información de los clientes.
+                        </p>
+                    </div>
+
+                    <span class="count-pill">
+                        <b id="count-page">0</b> registros
+                    </span>
+
+                </div>
+
+
+                <!-- DIRECTORIO -->
+                <section class="section-block">
+
+                    <div class="section-heading">
+
+                        <div>
+                            <p class="eyebrow">DIRECTORIO</p>
+                            <h2>Clientes registrados</h2>
+                        </div>
+
+                        <span class="section-line"></span>
+
+                    </div>
+
+
+                    <!-- BUSCADOR Y BOTÓN -->
+                    <div class="search-container">
+
+                        <input type="search" id="search-client" class="search-input"
+                            placeholder="Buscar cliente por nombre...">
+
+                        <button class="btn-new" id="btn-new-client">
+                            ＋ Nuevo cliente
+                        </button>
+
+                    </div>
+
+
+                    <!-- TABLA -->
+                    <div class="table-container">
+
+                        <table class="clients-table">
+
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Nombre completo</th>
+                                    <th>DNI</th>
+                                    <th>Correo</th>
+                                    <th>Teléfono</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="records-list">
+                                <!-- Se llena desde JavaScript -->
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+            </section>
+
+
+            <footer class="site-footer">
+                TransAQP · Operaciones de transporte en Arequipa, Perú
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- MODAL REGISTRAR / EDITAR CLIENTE -->
+    <div class="modal-overlay" id="modal-client">
+
+        <div class="modal-box">
+
+            <div class="modal-header">
+
+                <div>
+                    <p class="eyebrow">INFORMACIÓN DEL CLIENTE</p>
+                    <h2 id="modal-title">Nuevo cliente</h2>
+                </div>
+
+                <button class="modal-close" id="btn-close-modal">
+                    &times;
+                </button>
+
+            </div>
+
+
+            <form id="client-form" class="modal-form" novalidate>
+
+                <input type="hidden" id="client-id">
+
+
+                <div class="field">
+                    <label for="nombre">Nombre completo *</label>
+
+                    <input type="text" id="nombre" maxlength="100" placeholder="Ej. Juan Pérez" required>
+                </div>
+
+
+                <div class="field">
+                    <label for="dni">DNI *</label>
+
+                    <input type="text" id="dni" maxlength="8" inputmode="numeric" placeholder="8 dígitos" required>
+                </div>
+
+
+                <div class="field">
+                    <label for="correo">Correo electrónico *</label>
+
+                    <input type="email" id="correo" maxlength="100" placeholder="cliente@gmail.com" required>
+                </div>
+
+
+                <div class="field">
+                    <label for="telefono">Teléfono *</label>
+
+                    <input type="tel" id="telefono" maxlength="15" placeholder="Número de contacto" required>
+                </div>
+
+
+                <div class="field">
+                    <label for="estado">Estado *</label>
+
+                    <select id="estado" required>
+                        <option value="Activo">Activo</option>
+                        <option value="Inactivo">Inactivo</option>
+                    </select>
+                </div>
+
+
+                <div class="modal-actions">
+
+                    <button type="button" class="btn-cancel" id="btn-cancel">
+                        Cancelar
+                    </button>
+
+                    <button type="submit" class="btn btn-primary" id="btn-save">
+                        Guardar cliente ＋
+                    </button>
+
+                </div>
+
+                <span id="form-message" class="modal-message" role="status" aria-live="polite"></span>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <script src="js/gestion-clientes.js"></script>
+    <script src="js/modo-oscuro.js"></script>
+</body>
+
+</html>

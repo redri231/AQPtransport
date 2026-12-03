@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Vehículos | Trans AQP</title>
+
+    <link rel="stylesheet" href="css/estilos-admin.css">
+
+    <style>
+        /* BUSCADOR Y BOTONES */
+
+        .search-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .search-input {
+            width: 320px;
+            max-width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            outline: none;
+        }
+
+        .search-input:focus {
+            border-color: #d97706;
+        }
+
+        .btn-new {
+            padding: 11px 18px;
+            border: none;
+            border-radius: 5px;
+            background: #d97706;
+            color: white;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .btn-new:hover {
+            background: #b45309;
+        }
+
+        /* TABLA */
+
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+            border-radius: 8px;
+        }
+
+        .vehicles-table {
+            width: 100%;
+            min-width: 850px;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        .vehicles-table th {
+            background: #f5f5f5;
+            padding: 15px;
+            text-align: left;
+            font-size: 13px;
+            color: #555;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .vehicles-table td {
+            padding: 14px 15px;
+            border-bottom: 1px solid #eee;
+            font-size: 14px;
+        }
+
+        .vehicles-table tr:hover {
+            background: #fafafa;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .status-available {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .status-service {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .status-maintenance {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 7px;
+        }
+
+        .btn-edit,
+        .btn-delete {
+            border: none;
+            padding: 7px 11px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .btn-edit {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .btn-delete {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 30px !important;
+            color: #888;
+        }
+
+        /* MODAL */
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .55);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-box {
+            width: 100%;
+            max-width: 600px;
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+        }
+
+        .modal-header h2 {
+            font-size: 21px;
+        }
+
+        .modal-close {
+            border: none;
+            background: transparent;
+            font-size: 27px;
+            cursor: pointer;
+            color: #777;
+        }
+
+        .modal-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .modal-form .field {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .modal-form .field input,
+        .modal-form .field select {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            outline: none;
+        }
+
+        .modal-form .field input:focus,
+        .modal-form .field select:focus {
+            border-color: #d97706;
+        }
+
+        .modal-actions {
+            grid-column: 1 / -1;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .btn-cancel {
+            background: #e5e7eb;
+            color: #333;
+            padding: 11px 18px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .modal-message {
+            grid-column: 1 / -1;
+            font-size: 13px;
+            color: #dc2626;
+        }
+
+        @media(max-width: 600px) {
+            .modal-form {
+                grid-template-columns: 1fr;
+            }
+
+            .search-container {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .search-input {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body data-page="vehiculos">
+
+    <div class="top-strip">
+        🚍 TRANSAQP — TRANSPORTE DE PASAJEROS Y CARGA EN AREQUIPA
+    </div>
+
+    <div class="admin-layout">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar" id="sidebar">
+
+            <a class="brand" href="panel.html">
+                <span class="brand-icon">▰</span>
+                <span>Trans <b>AQP</b></span>
+            </a>
+
+            <p class="side-label">ADMINISTRACIÓN</p>
+
+            <nav class="side-nav">
+
+                <a href="panel.html">
+                    <span>▦</span> Resumen
+                </a>
+
+                <a href="conductores.html">
+                    <span>♙</span> Conductores
+                </a>
+
+                <a href="gestion-clientes.html">
+                    <span>♧</span> Clientes
+                </a>
+
+                <a href="vehiculos.html" class="active">
+                    <span>▰</span> Vehículos
+                </a>
+
+                <a href="gestion-servicios.html">
+                    <span>⇄</span> Gestión de servicios
+                </a>
+
+                <a href="gestion-envios.html">
+                    <span>📦</span> Envíos de pedidos
+                </a>
+                <a href="gestion-rutas.html">
+                    <span>🗺️</span> Rutas y viajes
+                </a>
+
+                <a href="gestion-pagos.html">
+                    <span>💳</span> Pagos y facturación
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+                <span class="status-dot"></span>
+                Sistema local activo
+
+                <a href="login.html" class="logout-link" data-logout>
+                    Cerrar sesión ↗
+                </a>
+            </div>
+
+        </aside>
+
+        <!-- CONTENIDO PRINCIPAL -->
+
+        <main class="main-area">
+
+            <header class="topbar">
+
+                <button class="menu-toggle" data-menu-toggle aria-label="Abrir menú">
+                    ☰
+                </button>
+
+                <div class="topbar-label">
+                    Trans AQP <span>/ Vehículos</span>
+                </div>
+
+                <span class="admin-chip">ADMINISTRADOR</span>
+
+            </header>
+
+            <section class="content">
+
+                <div class="page-heading">
+
+                    <div>
+                        <p class="eyebrow">FLOTA TRANSAQP</p>
+
+                        <h1>Gestión de vehículos</h1>
+
+                        <p class="muted">
+                            Administra los vehículos y consulta su estado operativo.
+                        </p>
+                    </div>
+
+                    <span class="count-pill">
+                        <b id="count-page">0</b> registros
+                    </span>
+
+                </div>
+
+                <!-- INVENTARIO -->
+
+                <section class="section-block">
+
+                    <div class="section-heading">
+
+                        <div>
+                            <p class="eyebrow">INVENTARIO</p>
+                            <h2>Vehículos registrados</h2>
+                        </div>
+
+                        <span class="section-line"></span>
+
+                    </div>
+
+                    <div class="search-container">
+
+                        <input type="search" id="search-vehicle" class="search-input"
+                            placeholder="Buscar por placa, marca o modelo...">
+
+                        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+
+                            <button class="btn-new" onclick="consultarVehiculo()">
+                                🔍 Consultar vehículo
+                            </button>
+
+                            <button class="btn-new" id="btn-new-vehicle">
+                                ＋ Nuevo vehículo
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <div class="table-container">
+
+                        <table class="vehicles-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Código</th>
+                                    <th>Placa</th>
+                                    <th>Marca</th>
+                                    <th>Modelo</th>
+                                    <th>Tipo</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="records-list">
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+            </section>
+
+            <footer class="site-footer">
+                TransAQP · Operaciones de transporte en Arequipa, Perú
+            </footer>
+
+        </main>
+
+    </div>
+
+    <!-- MODAL REGISTRAR / EDITAR -->
+
+    <div class="modal-overlay" id="modal-vehicle">
+
+        <div class="modal-box">
+
+            <div class="modal-header">
+
+                <div>
+                    <p class="eyebrow">INFORMACIÓN DEL VEHÍCULO</p>
+                    <h2 id="modal-title">Nuevo vehículo</h2>
+                </div>
+
+                <button class="modal-close" id="btn-close-modal">
+                    &times;
+                </button>
+
+            </div>
+
+            <form id="vehiculo-form" class="modal-form" novalidate>
+
+                <input type="hidden" id="vehicle-id">
+
+                <div class="field">
+                    <label for="placa">Placa *</label>
+                    <input id="placa" maxlength="12" placeholder="Ej. ABC-123" required>
+                </div>
+
+                <div class="field">
+                    <label for="marca">Marca *</label>
+                    <input id="marca" maxlength="50" placeholder="Ej. Toyota" required>
+                </div>
+
+                <div class="field">
+                    <label for="modelo">Modelo *</label>
+                    <input id="modelo" maxlength="50" placeholder="Ej. Hiace" required>
+                </div>
+
+                <div class="field">
+                    <label for="tipo">Tipo de vehículo *</label>
+                    <select id="tipo" required>
+                        <option value="Pasajeros">Pasajeros</option>
+                        <option value="Carga">Carga</option>
+                        <option value="Mixto">Mixto</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="estado">Estado *</label>
+                    <select id="estado" required>
+                        <option value="Disponible">Disponible</option>
+                        <option value="En servicio">En servicio</option>
+                        <option value="Mantenimiento">Mantenimiento</option>
+                    </select>
+                </div>
+
+                <div class="modal-actions">
+
+                    <button type="button" class="btn-cancel" id="btn-cancel">
+                        Cancelar
+                    </button>
+
+                    <button type="submit" class="btn btn-primary" id="btn-save">
+                        Guardar vehículo ＋
+                    </button>
+
+                </div>
+
+                <span id="form-message" class="modal-message" role="status" aria-live="polite">
+                </span>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <script src="js/gestion-vehiculos.js"></script>
+    <script src="js/modo-oscuro.js"></script>
+</body>
+
+</html>
